@@ -1,18 +1,9 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import crudo from '../../assets/cv.json';
+import { Cv, normalizarCv } from '../datos/cv.model';
 
-@Injectable({
-  providedIn: 'root'
-})
+/** Los datos viajan dentro de la app: no hay petición que pueda fallar ni repetirse. */
+@Injectable({ providedIn: 'root' })
 export class DatajsonService {
-  private dataUrl = './assets/cv.json'; // Ruta al archivo data.json
-
-  constructor(
-    private http: HttpClient,
-  ) { }
-
-  getData(): Observable<any> {
-    return this.http.get<any>(this.dataUrl);
-  }
-  }
+  readonly cv: Cv = normalizarCv(crudo);
+}

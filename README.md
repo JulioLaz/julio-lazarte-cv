@@ -1,27 +1,51 @@
-# CvJson
+# CV de Julio Lazarte
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.0.
+Web en Angular 16 publicada en https://cv-lazarte-julio.web.app. El HTML se genera completo al compilar, así que el CV se lee aunque falle JavaScript.
 
-## Development server
+## Comandos
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+| Comando | Para qué |
+|---|---|
+| `npm ci` | Instalar |
+| `npm start` | Desarrollo en `http://localhost:4200` |
+| `npm run build` | Valida `cv.json` y compila en `dist/cv_json` |
+| `npm run imagenes` | Descarga y optimiza las imágenes nuevas de `cv.json` |
+| `npm run enlaces` | Lista los enlaces de `cv.json` que no responden |
+| `npm test` | 10 pruebas de datos corruptos y de contrato |
+| `npm run test:rotura` | 20 pruebas en navegador sobre lo compilado (necesita Chrome o Edge) |
 
-## Build
+## Actualizar el contenido
 
-Run `npm run build` to build the project. The build artifacts will be stored in the `dist/` directory.
+1. Editar `src/assets/cv.json`.
+2. Si se agregó una imagen, ejecutar `npm run imagenes` y guardar los archivos generados. Si se olvida, la app usa la URL original.
+3. Publicar.
 
-## Deploy Firebase
+`npm run build` se detiene si `cv.json` tiene un error y avisa si hay fechas imposibles.
 
-firebase deploy --project cv-lazarte-julio
+### Campos opcionales nuevos
 
-Agregar elementos al CV: cv.json
+- `"demo_caida": true` en un proyecto: muestra "Demo fuera de línea" en lugar del enlace de `app`.
+- `"enlace_caido": true` en educación: muestra la escuela sin enlace.
 
-## Cargar CV: copiar el vinculo del CV guardado en Drive como shared:
+Los demás campos no cambiaron. `/assets/cv.json` se sigue publicando.
 
-Modificar el about.component.ts
+## Cargar un CV nuevo
 
-ejemplo:
-  url_cv:string='https://drive.google.com/file/d/1GhzX-xTdkEyp2ibiEqp1ui9pkoQut9by/view?usp=sharing'
+Subir el PDF a Drive como público y pegar el vínculo en `url_cv_es` o `url_cv_en`, en `src/app/app.component.ts`.
 
-## De ahora en más, para actualizar el sitio en vivo solo hace falta, desde cv_json:
-npx ng build && npx firebase deploy --only hosting
+## Publicar
+
+```
+npx firebase deploy --only hosting
+```
+
+Compila antes de publicar (`predeploy` en `firebase.json`). El comando anterior, `npx ng build && npx firebase deploy --only hosting`, sigue funcionando.
+
+## Migración desde la versión anterior
+
+- `/about` y `/carousel` siguen abriendo la web completa, sin el enrutador de Angular.
+- `url_cv_es` y `url_cv_en` pasaron de `about.component.ts` a `app.component.ts`.
+- `DatajsonService.getData()` se reemplazó por `DatajsonService.cv`, con los datos ya validados.
+- Los porcentajes de habilidades siguen en `cv.json` pero no se muestran. Para verlos, `mostrarPorcentajes = true` en `app.component.ts`.
+- La voz se reproduce solo al tocar el botón.
+- Se eliminó el generador de PDF (`cv-pdf`), que no estaba en ninguna página y tenía la descarga desactivada.

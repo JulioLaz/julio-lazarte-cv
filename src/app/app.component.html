@@ -1,2 +1,199 @@
-<app-about></app-about>
-<router-outlet></router-outlet>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <a class="marca" href="#inicio">Julio Lazarte</a>
+  <nav aria-label="Secciones">
+    <a *ngFor="let s of secciones" href="#{{ s.id }}" [attr.aria-current]="activa === s.id ? 'true' : null">{{ s.nombre }}</a>
+  </nav>
+  <a class="boton boton-principal" [href]="mailto">Escribirme</a>
+</header>
+
+<main id="contenido">
+  <section id="inicio" class="portada">
+    <div class="ancho portada-grilla">
+      <div>
+        <p class="saludo">Hola, soy {{ cv.persona.nombre }} {{ cv.persona.apellido }}</p>
+        <h1>Ayudo a empresas a tomar mejores decisiones con datos</h1>
+        <p class="bajada">{{ cv.persona.titulo }}. Dashboards, machine learning y automatización de procesos.</p>
+        <div class="acciones">
+          <a class="boton boton-principal" [href]="url_cv_es" target="_blank" rel="noopener">CV en español</a>
+          <a class="boton" [href]="url_cv_en" target="_blank" rel="noopener">CV in English</a>
+          <a class="boton boton-texto" href="#proyectos">Ver proyectos</a>
+        </div>
+      </div>
+      <figure class="foto">
+        <img [src]="foto" width="200" height="200" alt="Foto de Julio Lazarte" fetchpriority="high">
+        <button type="button" class="boton-voz" (click)="alternarVoz()" [attr.aria-pressed]="voz === 'hablando'">
+          {{ voz === 'hablando' ? 'Detener audio' : 'Escuchar presentación' }}
+        </button>
+        <span role="status" class="nota">{{ voz === 'no-disponible' ? 'Este navegador no puede leer en voz alta.' : '' }}</span>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ancho sobre-mi" aria-label="Sobre mí">
+    <div>
+      <p *ngFor="let parrafo of cv.persona.sobreMi">{{ parrafo }}</p>
+    </div>
+    <dl>
+      <div *ngIf="cv.persona.ciudad"><dt>Ubicación</dt><dd>{{ cv.persona.ciudad }}</dd></div>
+      <div><dt>Edad</dt><dd>{{ edad }} años</dd></div>
+      <div *ngIf="cv.persona.email"><dt>Email</dt><dd>{{ cv.persona.email }}</dd></div>
+    </dl>
+  </section>
+
+  <section id="servicios" class="ancho" *ngIf="cv.servicios.length">
+    <h2>Servicios</h2>
+    <ul class="servicios">
+      <li *ngFor="let s of cv.servicios; trackBy: porId">
+        <h3>{{ s.titulo }}</h3>
+        <p>{{ s.descripcion }}</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="proyectos" class="ancho">
+    <h2>Proyectos</h2>
+    <p *ngIf="!cv.proyectos.length" class="vacio">
+      Los proyectos no están disponibles ahora. Podés verlos en <a [href]="github" target="_blank" rel="noopener">GitHub</a>.
+    </p>
+    <ng-container *ngIf="cv.proyectos.length">
+      <div class="filtros" role="group" aria-label="Filtrar proyectos">
+        <button *ngFor="let c of categorias" type="button" (click)="filtro = c" [attr.aria-pressed]="filtro === c">
+          {{ c }} <span>{{ cantidad(c) }}</span>
+        </button>
+      </div>
+
+      <ng-container *ngIf="filtro === 'Todos'; else soloCategoria">
+        <div class="proyectos destacados" *ngIf="destacados.length">
+          <ng-container *ngFor="let p of destacados; trackBy: porId" [ngTemplateOutlet]="tarjeta" [ngTemplateOutletContext]="{ $implicit: p }"></ng-container>
+        </div>
+        <div class="proyectos">
+          <ng-container *ngFor="let p of recientes; trackBy: porId" [ngTemplateOutlet]="tarjeta" [ngTemplateOutletContext]="{ $implicit: p }"></ng-container>
+        </div>
+        <details class="mas" *ngIf="anteriores.length">
+          <summary>Ver {{ anteriores.length }} proyectos más</summary>
+          <div class="proyectos">
+            <ng-container *ngFor="let p of anteriores; trackBy: porId" [ngTemplateOutlet]="tarjeta" [ngTemplateOutletContext]="{ $implicit: p }"></ng-container>
+          </div>
+        </details>
+      </ng-container>
+      <ng-template #soloCategoria>
+        <div class="proyectos">
+          <ng-container *ngFor="let p of filtrados; trackBy: porId" [ngTemplateOutlet]="tarjeta" [ngTemplateOutletContext]="{ $implicit: p }"></ng-container>
+        </div>
+      </ng-template>
+    </ng-container>
+  </section>
+
+  <section id="trayectoria" class="ancho" *ngIf="cv.experiencia.length">
+    <h2>Trayectoria</h2>
+    <div class="eje" aria-hidden="true"><span>{{ desde }}</span><span>{{ hasta }}</span></div>
+    <ol class="trayectoria">
+      <li *ngFor="let e of cv.experiencia; trackBy: porId" [class.actual]="e.actual">
+        <div class="puesto">
+          <h3>{{ e.cargo || e.lugar }}</h3>
+          <p>{{ e.lugar }}<ng-container *ngIf="e.ciudad"> · {{ e.ciudad }}</ng-container></p>
+        </div>
+        <div class="tramo">
+          <span class="pista" aria-hidden="true">
+            <span *ngIf="barra(e) as b" class="relleno" [style.left.%]="b.izquierda" [style.width.%]="b.ancho"></span>
+          </span>
+          <p><strong>{{ periodo(e) }}</strong> {{ e.descripcion }}</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="formacion" class="ancho" *ngIf="cv.educacion.length || cv.cursos.length">
+    <h2>Formación</h2>
+    <ul class="formacion">
+      <li *ngFor="let e of cv.educacion; trackBy: porId">
+        <app-imagen class="logo" [url]="e.imagen" [nombre]="e.escuela"></app-imagen>
+        <div>
+          <h3>{{ e.titulo }}</h3>
+          <p>
+            <a *ngIf="e.url; else sinEnlace" [href]="e.url" target="_blank" rel="noopener">{{ e.escuela }}</a>
+            <ng-template #sinEnlace>{{ e.escuela }}</ng-template>
+            <ng-container *ngIf="e.ciudad"> · {{ e.ciudad }}</ng-container>
+          </p>
+          <p class="tenue">{{ periodo(e) }}<ng-container *ngIf="e.duracion"> · {{ e.duracion }}</ng-container><ng-container *ngIf="e.estado"> · {{ e.estado }}</ng-container></p>
+        </div>
+      </li>
+    </ul>
+    <h3 class="subtitulo" *ngIf="cv.cursos.length">Certificados</h3>
+    <details class="curso" *ngFor="let c of cv.cursos; trackBy: porId">
+      <summary>{{ c.nombre }}</summary>
+      <div>
+        <app-imagen class="certificado" [url]="c.imagen" [nombre]="c.nombre" [alt]="'Certificado de ' + c.nombre"></app-imagen>
+        <p>{{ c.descripcion }}</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="habilidades" class="ancho">
+    <h2>Habilidades</h2>
+    <ng-container *ngFor="let g of [{ t: 'Herramientas', l: cv.habilidades }, { t: 'Interpersonales', l: cv.sociales }, { t: 'Idiomas', l: cv.idiomas }]">
+      <h3 class="subtitulo" *ngIf="g.l.length">{{ g.t }}</h3>
+      <ul class="habilidades" *ngIf="g.l.length">
+        <li *ngFor="let h of g.l; trackBy: porId">
+          <app-imagen class="icono" [url]="h.imagen" [nombre]="h.nombre"></app-imagen>
+          {{ h.nombre }}<ng-container *ngIf="mostrarPorcentajes"> · {{ h.porcentaje }}%</ng-container>
+        </li>
+      </ul>
+    </ng-container>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <div class="ancho">
+      <h2>¿Tenés un proyecto de datos en mente? Hablemos.</h2>
+      <div class="acciones">
+        <a class="boton boton-principal" [href]="mailto">Enviar un email</a>
+        <button *ngIf="cv.persona.email" type="button" class="boton" (click)="copiarEmail()">Copiar dirección</button>
+        <a class="boton" [href]="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p role="status" class="nota">
+        <ng-container *ngIf="copiado === 'si'">Dirección copiada: {{ cv.persona.email }}</ng-container>
+        <ng-container *ngIf="copiado === 'no'">No se pudo copiar. La dirección es {{ cv.persona.email }}</ng-container>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="ancho pie">
+  <blockquote *ngIf="cv.frases[frase] as f">
+    <p>“{{ f.texto }}”</p>
+    <cite *ngIf="f.autor">{{ f.autor }}</cite>
+  </blockquote>
+  <p>
+    <a [href]="github" target="_blank" rel="noopener">GitHub</a>
+    <a [href]="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+    <a [href]="youtube" target="_blank" rel="noopener">YouTube</a>
+  </p>
+</footer>
+
+<nav class="barra-movil" aria-label="Acciones principales">
+  <a href="#proyectos" [attr.aria-current]="activa === 'proyectos' ? 'true' : null">Proyectos</a>
+  <a href="#trayectoria" [attr.aria-current]="activa === 'trayectoria' ? 'true' : null">Trayectoria</a>
+  <a [href]="url_cv_es" target="_blank" rel="noopener">CV</a>
+  <a class="fuerte" [href]="mailto">Escribirme</a>
+</nav>
+
+<ng-template #tarjeta let-p>
+  <article class="proyecto">
+    <app-imagen class="captura" [url]="p.imagen" [nombre]="p.nombre" [alt]="'Captura de ' + p.nombre"></app-imagen>
+    <div class="cuerpo">
+      <p class="tenue">{{ categoria(p) }}<ng-container *ngIf="p.fecha"> · {{ p.fecha }}</ng-container></p>
+      <h3>{{ p.nombre }}</h3>
+      <p>{{ p.descripcion }}</p>
+      <p class="tenue" *ngIf="p.tecnologias">{{ p.tecnologias }}</p>
+      <p class="enlaces">
+        <a *ngIf="p.demo && !p.demoCaida" [href]="p.demo" target="_blank" rel="noopener" [attr.aria-label]="'Abrir la app ' + p.nombre">Abrir app</a>
+        <a *ngIf="p.codigo" [href]="p.codigo" target="_blank" rel="noopener" [attr.aria-label]="'Ver el proyecto ' + p.nombre">Ver proyecto</a>
+        <a *ngIf="p.presentacion" [href]="p.presentacion" target="_blank" rel="noopener" [attr.aria-label]="'Presentación de ' + p.nombre">Presentación</a>
+        <a *ngIf="p.video" [href]="p.video" target="_blank" rel="noopener" [attr.aria-label]="'Video de ' + p.nombre">Video</a>
+        <span *ngIf="p.demoCaida" class="tenue">Demo fuera de línea</span>
+      </p>
+    </div>
+  </article>
+</ng-template>
