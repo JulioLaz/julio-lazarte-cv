@@ -22,8 +22,9 @@
       "starte": "2023",
       "titlee": "Bootcamp Data Science",
       "estadoe": "Completado",
-      "schoole": "Alura Latan",
+      "schoole": "Alura Latam",
       "usuario_id": 1,
+      "enlace_caido": true,
       "url":"https://www.aluracursos.com/bootcamp-datos"
     },
     {
@@ -35,8 +36,9 @@
       "starte": "2023",
       "titlee": "Data Science",
       "estadoe": "Completado",
-      "schoole": "Alura Latan",
+      "schoole": "Alura Latam",
       "usuario_id": 1,
+      "enlace_caido": true,
       "url":"https://www.aluracursos.com/formacion-data-science"
     },
     {
@@ -50,6 +52,7 @@
       "estadoe": "Completado",
       "schoole": "Alura Latam",
       "usuario_id": 1,
+      "enlace_caido": true,
       "url":"https://www.aluracursos.com/cursos-online-front-end"
     },
     {
@@ -215,7 +218,7 @@
       "starte": "2004",
       "nombree": "Cia. Azucarera Los Balcanes",
       "usuario_id": 1,
-      "descripcione": "Control del proceso de fabricación de azucar"
+      "descripcione": "Control del proceso de fabricación de azúcar"
     },
     {
       "id": 50,
@@ -225,7 +228,7 @@
       "starte": "2004",
       "nombree": "Cia. Azucarera Los Balcanes.",
       "usuario_id": 1,
-      "descripcione": "Químico de control de calidad de azucar"
+      "descripcione": "Químico de control de calidad de azúcar"
     },
     {
       "id": 60,
@@ -480,7 +483,7 @@
     {
       "id": 9,
       "imgurl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Flag_of_the_United_States.svg/300px-Flag_of_the_United_States.svg.png",
-      "nombre": "Ingles nivel A2",
+      "nombre": "Inglés nivel A2",
       "porcentaje": 60,
       "usuario_id": 1
     }
@@ -534,14 +537,15 @@
       "proyectos": "Sentiment classifier",
       "usuario_id": 1,
       "project_type":"MLOps",
-      "descripcion": "App that analyzes the sentiment of comments. Model: SGDClassifier whit tfidfVectorizer & API Gemini. Frontend: Flask, Tailwind CSS & Plotly",
+      "descripcion": "App that analyzes the sentiment of comments. Model: SGDClassifier with tfidfVectorizer & API Gemini. Frontend: Flask, Tailwind CSS & Plotly",
       "img_proyecto": "https://i.imgur.com/JeSH8qd.gif",
       "url_proyecto": "https://github.com/JulioLaz/analyzer_review_food",
       "url_presentacion": "https://github.com/JulioLaz/analyzer_review_food/blob/main/README.md",
       "presentacion_name": "Presentación",
       "youtube":"",
-      "lenguajes": "MLOps: deploy in railway.com - Phyton/flask",
+      "lenguajes": "MLOps: deploy in railway.com - Python/flask",
       "best_project":"False",
+      "demo_caida": true,
       "app":"https://analyzerreviewfood-production.up.railway.app/"
     },
     {
@@ -556,14 +560,14 @@
       "url_presentacion": "https://juliolazarte.my.canva.site/cinemio-show-jal",
       "presentacion_name": "Presentación",
       "youtube":"",
-      "lenguajes": "Phyton/Streamlit",
+      "lenguajes": "Python/Streamlit",
       "best_project":"False",
       "app":"https://movierecommenderforyou.streamlit.app/"
     },
     {
       "id": 989,
       "fecha": "Junio 2024",
-      "proyectos": "Bashboard",
+      "proyectos": "Dashboard",
       "usuario_id": 1,
       "project_type":"Data Science project",
       "descripcion": "Dashboard interactivo con Streamlit de análisis de ventas de tienda online de Brasil.",
@@ -572,7 +576,7 @@
       "url_presentacion": "https://dashboard-sales-brasil.streamlit.app/",
       "presentacion_name": "Presentación",
       "youtube":"",
-      "lenguajes": "Phyton - Plotly - Streamlit",
+      "lenguajes": "Python - Plotly - Streamlit",
       "best_project":"False",
       "app":"https://dashboard-sales-brasil.streamlit.app/"
     },
@@ -588,7 +592,7 @@
       "url_presentacion": "https://juliolazarte.my.canva.site/movie-analysis",
       "presentacion_name": "Presentación",
       "youtube":"",
-      "lenguajes": "Phyton: pandas, numpy, matplotlib, seaborn, sklearn",
+      "lenguajes": "Python: pandas, numpy, matplotlib, seaborn, sklearn",
       "best_project":"False"
     },
     {
@@ -603,7 +607,7 @@
       "url_presentacion": "",
       "presentacion_name": "Presentación",
       "youtube":"",
-      "lenguajes": "Phyton: pandas, numpy, matplotlib, seaborn, sklearn",
+      "lenguajes": "Python: pandas, numpy, matplotlib, seaborn, sklearn",
       "best_project":"False"
     },
     {
@@ -612,14 +616,14 @@
       "proyectos": "Store Sales Analysis",
       "usuario_id": 1,
       "project_type":"Data Science project",
-      "descripcion": "Analizo una e-commerce de moda, de Brasil, los insight harán aumentar las ganancias netas en un 20% aprox.",
+      "descripcion": "Analizo una e-commerce de moda, de Brasil, los insights harán aumentar las ganancias netas en un 20% aprox.",
       "img_proyecto": "https://i.imgur.com/OQwMBNu.gif",
       "img_proyecto_00": "https://github.com/JulioLaz/store_sales_analysis_sqlite/blob/main/img_store_sales/store_sales.gif",
       "url_proyecto": "https://github.com/JulioLaz/store_sales_analysis_sqlite/blob/main/Store_Sales_Analysis_SQL_final.ipynb",
       "url_presentacion": "https://drive.google.com/file/d/1WDNInmF-4GKMi5KTDLdd46hTsbgP4XHE/view?usp=sharing",
       "presentacion_name": "Presentación",
       "youtube":"https://www.youtube.com/watch?v=U-59cPSOn_8&t=122s",
-      "lenguajes": "Phyton: pandas, numpy, matplotlib, seaborn, sqlite",
+      "lenguajes": "Python: pandas, numpy, matplotlib, seaborn, sqlite",
       "best_project":"True"
     },
     {
@@ -634,7 +638,7 @@
       "url_proyecto": "https://github.com/JulioLaz/Consumer_Spending_Prediction_final",
       "url_presentacion": "https://docs.google.com/document/d/e/2PACX-1vQ35-uD6_F9F_apec8sDyLvSKMTEFxOnUC3wNFZJrpp21OjvGcG_Zh5RENIZFHXsbrs379Sc6uesmyk/pub",
       "presentacion_name": "Presentación",
-      "lenguajes": "Phyton: pandas, numpy, matplotlib, seaborn, sklearn, xgboost"
+      "lenguajes": "Python: pandas, numpy, matplotlib, seaborn, sklearn, xgboost"
     },
     {
       "id": 994,
@@ -648,7 +652,7 @@
       "url_proyecto": "https://github.com/JulioLaz/breast_cancer_nb",
       "url_presentacion": "https://docs.google.com/document/d/e/2PACX-1vT6ymI4Vh5vu5yHJli0GwgqfNtQ47m3_tPoK3Jf88-lfZCOMC-2MNwtfy6LdThYqesN1TSyFKH0Khx6/pub",
       "presentacion_name": "Presentación",
-      "lenguajes": "Phyton: pandas, numpy, matplotlib, seaborn, sklearn",
+      "lenguajes": "Python: pandas, numpy, matplotlib, seaborn, sklearn",
       "app":"https://breast-cancer-6c5r.onrender.com/"
     },
     {
@@ -657,15 +661,15 @@
       "proyectos": "COVID19 Analytics",
       "usuario_id": 1,
       "project_type":"Data Science project",
-      "descripcion": "Análisis del COVID19 entre los países más afectados comparandolos con Argentina: Top 64 en tasa de letalidad y top 10 en tasa de mortalidad.",
-      "descripcion_00": "Proyecto de Data Science: Análisis del COVID19 entre los países más afectados comparandolos con Argentina. Slides: PowerBI",
+      "descripcion": "Análisis del COVID19 entre los países más afectados comparándolos con Argentina: Top 64 en tasa de letalidad y top 10 en tasa de mortalidad.",
+      "descripcion_00": "Proyecto de Data Science: Análisis del COVID19 entre los países más afectados comparándolos con Argentina. Slides: PowerBI",
       "img_proyecto": "https://i.imgur.com/eOYpgdw.gif",
       "img_proyecto_01": "https://i.imgur.com/2wsPt88.png",
       "img_proyecto_00": "https://data.bloggif.com/distant/user/store/1/3/d/d/a93fe7f9f3d81c483092bb6f91a5dd31.gif",
       "url_proyecto": "https://github.com/JulioLaz/covid19_analytics",
       "url_presentacion": "https://drive.google.com/file/d/1ziTzsNIa5MGtEQQSudXgdZwed3eyiPLQ/view?usp=sharing",
       "presentacion_name": "Presentación",
-      "lenguajes": "Phyton: pandas, numpy, matplotlib, seaborn, sklearn"
+      "lenguajes": "Python: pandas, numpy, matplotlib, seaborn, sklearn"
     },
     {
       "id": 996,
@@ -680,7 +684,7 @@
       "url_proyecto_GIT": "https://github.com/JulioLaz/credit_scoring_predict",
       "url_presentacion": "https://docs.google.com/document/d/e/2PACX-1vSMM760vAakmOgQUkxk1BwSxkJPHJFi7dpW8E0Yp0AHGyqGUX5T9k-DPufksjbUB6anNyZq-_1M5vK7/pub",
       "presentacion_name": "Presentación",
-      "lenguajes": "Phyton: pandas, numpy, matplotlib, seaborn, sklearn, flask",
+      "lenguajes": "Python: pandas, numpy, matplotlib, seaborn, sklearn, flask",
       "app":"https://credit-scoring-c4mw.onrender.com/"
     },
     {
@@ -697,7 +701,7 @@
       "url_presentacion": "https://docs.google.com/presentation/d/e/2PACX-1vTVyOOyEXpsN9xW9KmHVzuWuZ2nSOoxz_6IW7dmUH-OjKOe5OJN9mPWWZBT-XGgAjoThdzCgBCI6Fqh/pub?start=false&loop=false&delayms=3000",
       "presentacion_name": "Presentación",
       "youtube":"https://www.youtube.com/watch?v=9QTmYNQD-ro",
-      "lenguajes": "Phyton: pandas, numpy, matplotlib, seaborn",
+      "lenguajes": "Python: pandas, numpy, matplotlib, seaborn",
       "best_project":"True"
 
     },
@@ -707,11 +711,11 @@
       "proyectos": "Robot Trading",
       "usuario_id": 1,
       "project_type":"Data Science project",
-      "descripcion": "Obtengo mediante algoritmo la decisión de compra/venta/espera.Indicadores: RSI, MA50, MA200, MACD Y MACD_SIGNAL. Método predictivo: modelo ARIMA y Random Forest Regressor",
+      "descripcion": "Obtengo mediante algoritmo la decisión de compra/venta/espera. Indicadores: RSI, MA50, MA200, MACD Y MACD_SIGNAL. Método predictivo: modelo ARIMA y Random Forest Regressor",
       "img_proyecto": "https://i.imgur.com/RfH4nkk.png",
       "url_proyecto": "https://github.com/JulioLaz/robot_trading_bitcoin_app.git",
       "youtube": "https://youtu.be/aebFvd9EHl8",
-      "lenguajes": "Phyton: pandas, numpy, matplotlib, seaborn, yfinance, ta, time, pytz, datetime, flask"
+      "lenguajes": "Python: pandas, numpy, matplotlib, seaborn, yfinance, ta, time, pytz, datetime, flask"
     },
     {
       "id": 999,
@@ -719,11 +723,11 @@
       "proyectos": "Sentiment Classifiers",
       "usuario_id": 1,
       "project_type":"Data Science project",
-      "descripcion": "Clasifico frases según su sentimiento. Entrené el modelo Word2Vec con el clasificador de textos Logistic Regression, además se clasifico con TextBlob y con SentimentIntensityAnalyzer",
+      "descripcion": "Clasifico frases según su sentimiento. Entrené el modelo Word2Vec con el clasificador de textos Logistic Regression, además se clasificó con TextBlob y con SentimentIntensityAnalyzer",
       "img_proyecto": "https://i.imgur.com/FbpFecx.png",
       "url_proyecto": "https://github.com/JulioLaz/analisis_sentimiento.git",
       "youtube": "https://youtu.be/G_VzyIs1c8E",
-      "lenguajes": "Phyton: pandas, numpy, spacy, textblob, nltk, pickle, gensim, flask, googletrans"
+      "lenguajes": "Python: pandas, numpy, spacy, textblob, nltk, pickle, gensim, flask, googletrans"
     },
     {
       "id": 1000,
@@ -734,7 +738,7 @@
       "descripcion": "Combino chat bot (usando transformers, TfidfVectorizer, entre otras) y un controlador del Whatsapp.",
       "img_proyecto": "https://i.imgur.com/1xm7yAj.png",
       "youtube": "https://youtu.be/DRRLIYxDUBA",
-      "lenguajes": "Phyton"
+      "lenguajes": "Python"
     },
     {
       "id": 1100,
@@ -742,8 +746,9 @@
       "proyectos": "E-Commerce",
       "usuario_id": 1,
       "project_type":"E-commerce project",
-      "descripcion": "Desarrolle una app E-commerce con angular/matirial, CRUD y login, DDBB con Firestore. Deploy en Firebase. ",
+      "descripcion": "Desarrollé una app E-commerce con angular/material, CRUD y login, DDBB con Firestore. Deploy en Firebase. ",
       "img_proyecto": "https://i.imgur.com/QCBQE5S.png",
+      "demo_caida": true,
       "app": "https://mystore-all.web.app/products",
       "lenguajes": "JavaScript"
     },
@@ -753,7 +758,7 @@
       "proyectos": "Robot Trading",
       "usuario_id": 1,
       "project_type":"Data Science project",
-      "descripcion": "Desarrolle un algoritmo de decisión de de compra/venta de bitcoin, con indicadores: tendencia, ma50, ma200, rsi, macd, masd-signal.",
+      "descripcion": "Desarrollé un algoritmo de decisión de compra/venta de bitcoin, con indicadores: tendencia, ma50, ma200, rsi, macd, macd-signal.",
       "img_proyecto": "https://i.imgur.com/2WMdl0b.png",
       "url_proyecto": "https://github.com/JulioLaz/bitcoin_trading_vsc/blob/main/bitcoin_trading.ipynb",
       "lenguajes": "Python"
@@ -775,7 +780,7 @@
       "proyectos": "Consumo de Cerveza",
       "usuario_id": 1,
       "project_type":"Data Science project",
-      "descripcion": "Realice una app para calcular el consumo de cerveza según las condiciones climaticas, mediante regresión lineal",
+      "descripcion": "Realicé una app para calcular el consumo de cerveza según las condiciones climáticas, mediante regresión lineal",
       "img_proyecto": "https://i.imgur.com/kxSdC14.png",
       "url_proyecto": "https://github.com/JulioLaz/consumo_cerveza_angular",
       "app": "https://calcular-consumo-cerveza.web.app/",
@@ -788,7 +793,7 @@
       "proyectos": "Web Scraping",
       "usuario_id": 1,
       "project_type":"Data Science project",
-      "descripcion": "Logro obtener los datos de una pagina de ventas de autos",
+      "descripcion": "Logro obtener los datos de una página de ventas de autos",
       "img_proyecto": "https://i.imgur.com/UxakqeQ.png",
       "url_proyecto": "https://github.com/JulioLaz/Web_Scraping",
       "lenguajes": "Python"
@@ -799,7 +804,7 @@
       "proyectos": "Bitcoin Trading",
       "usuario_id": 1,
       "project_type":"Data Science project",
-      "descripcion": "Logro un algoritmo de decisión de compra/venta de bitcoin, con indicadores: tendencia, ma50, ma200, rsi, macd, masd-signal. Determina si es conveniente la compra/venta de Bitcoin Usando yahoo finance",
+      "descripcion": "Logro un algoritmo de decisión de compra/venta de bitcoin, con indicadores: tendencia, ma50, ma200, rsi, macd, macd-signal. Determina si es conveniente la compra/venta de Bitcoin Usando yahoo finance",
       "img_proyecto": "https://i.imgur.com/sXCjYEn.png",
       "img_proyecto_00": "https://i.imgur.com/JBWF98L.png",
       "url_proyecto": "https://github.com/JulioLaz/bitcoin_trading.git",
@@ -811,7 +816,7 @@
       "proyectos": "Hotel alura",
       "usuario_id": 1,
       "project_type":"Development",
-      "descripcion": "Realizo una aplicacion para el registro de huespedes",
+      "descripcion": "Realizo una aplicación para el registro de huéspedes",
       "img_proyecto": "https://i.imgur.com/8mMt1zQ.jpg",
       "app": "https://github.com/JulioLaz/HOTEL-ALURA.git",
       "lenguajes": "JAVA"
@@ -822,7 +827,7 @@
       "proyectos": "My Portfolio",
       "usuario_id": 1,
       "project_type":"Web Development",
-      "descripcion": "Creación de un web Curriculum vitae, con login y registros de usuarios y descarga del cv en pdf",
+      "descripcion": "Creación de una web Currículum Vitae, con login y registros de usuarios y descarga del cv en pdf",
       "img_proyecto": "https://i.imgur.com/jtMamWm.jpg",
       "app": "https://julio-lazarte-cv.web.app/",
       "youtube": "https://youtu.be/4NREc264XH4",
@@ -845,7 +850,7 @@
       "proyectos": "Juego del Ahorcadito",
       "usuario_id": 1,
       "project_type":"Educational game",
-      "descripcion": "Creación de un juego para decubrir palabras",
+      "descripcion": "Creación de un juego para descubrir palabras",
       "img_proyecto": "https://i.imgur.com/gvniyaq.jpeg",
       "app": "https://juliolaz.github.io/juego-ahorcadito/",
       "lenguajes": "JavaScript"
