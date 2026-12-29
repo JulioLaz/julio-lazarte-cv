@@ -43,7 +43,8 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   readonly hasta = new Date().getFullYear();
   readonly desde = Math.min(this.hasta - 1, ...this.cv.experiencia.map((e) => e.inicio ?? this.hasta));
 
-  foto = 'assets/img/julio.webp';
+  /** Para cambiar la foto: imagen cuadrada de 400 px con un nombre nuevo, así no queda la anterior en caché. */
+  readonly foto = 'assets/img/julio-retrato.webp';
   activa = '';
   frase = 0;
   copiado: '' | 'si' | 'no' = '';
@@ -70,16 +71,6 @@ export class AppComponent implements AfterViewInit, OnDestroy {
       });
     }
     const animar = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (animar) {
-      // El gesto de la foto se descarga al final y se reproduce una vez.
-      const gesto = () => {
-        const img = new Image();
-        img.onload = () => this.zona.run(() => (this.foto = img.src));
-        img.src = 'assets/img/julio-anim.webp';
-      };
-      if (document.readyState === 'complete') gesto();
-      else window.addEventListener('load', gesto, { once: true });
-    }
     if (this.cv.frases.length > 1 && animar) {
       this.zona.runOutsideAngular(() => {
         this.reloj = setInterval(() => {
