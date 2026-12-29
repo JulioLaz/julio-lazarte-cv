@@ -24,6 +24,21 @@
   "w": 96,
   "h": 110
  },
+ "https://cv-lazarte-julio.web.app/assets/proyectos/clientes.svg": {
+  "src": "assets/img/e5cac3793d7f.webp",
+  "w": 640,
+  "h": 360
+ },
+ "https://cv-lazarte-julio.web.app/assets/proyectos/cockpit-bi.svg": {
+  "src": "assets/img/c7507d86279d.webp",
+  "w": 640,
+  "h": 360
+ },
+ "https://cv-lazarte-julio.web.app/assets/proyectos/proveedores.svg": {
+  "src": "assets/img/3c111a86f325.webp",
+  "w": 640,
+  "h": 360
+ },
  "https://i.imgur.com/07PVet0.png": {
   "src": "assets/img/0b54e6e837c6.webp",
   "w": 480,

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" font-family="Segoe UI, Arial, sans-serif">
+<defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#57c57e"/><stop offset="1" stop-color="#3d6980"/></linearGradient></defs>
+<rect width="640" height="360" fill="url(#g)"/>
+<text x="36" y="62" fill="#fff" font-size="34" font-weight="700">Análisis de Proveedores</text>
+<text x="36" y="92" fill="#eafff2" font-size="18">Qué viene cayendo, stock y caja</text>
+<rect x="36" y="116" width="568" height="212" rx="14" fill="#fff" opacity=".95"/>
+<polyline points="60,180 120,170 180,196 240,190 300,232 360,228 420,268 480,262 540,296" fill="none" stroke="#e0574f" stroke-width="5" stroke-linejoin="round"/><polyline points="60,270 120,256 180,262 240,236 300,240 360,206 420,214 480,176 540,160" fill="none" stroke="#57c57e" stroke-width="5" stroke-linejoin="round"/><line x1="56" y1="160" x2="584" y2="160" stroke="#d9e3e7"/><line x1="56" y1="206" x2="584" y2="206" stroke="#d9e3e7"/><line x1="56" y1="252" x2="584" y2="252" stroke="#d9e3e7"/><line x1="56" y1="298" x2="584" y2="298" stroke="#d9e3e7"/>
+</svg>

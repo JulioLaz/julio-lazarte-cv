@@ -531,6 +531,40 @@
   ],
   "proyectos": [
     {
+      "id": 2001,
+      "fecha": "Diciembre 2026",
+      "proyectos": "Cockpit BI + Agente",
+      "usuario_id": 1,
+      "project_type": "BI & AI Agent",
+      "descripcion": "Tablero para supermercados que muestra qué comprar hoy, dónde se pierde plata y qué stock está inmovilizado. Incluye un agente que responde preguntas en lenguaje natural. Demo con datos anonimizados.",
+      "img_proyecto": "https://cv-lazarte-julio.web.app/assets/proyectos/cockpit-bi.svg",
+      "lenguajes": "React/Vite (Vercel) - FastAPI + DuckDB (Render) - LLM: Groq/NVIDIA",
+      "best_project": "True",
+      "app": "https://cockpit-bi.vercel.app"
+    },
+    {
+      "id": 2002,
+      "fecha": "Diciembre 2026",
+      "proyectos": "Análisis de Clientes",
+      "usuario_id": 1,
+      "project_type": "BI & AI Agent",
+      "descripcion": "Segmentación con K-means, Pareto, retención y campañas medidas contra un grupo de control, con agente de consultas en lenguaje natural. Proyecto privado para una cadena de supermercados.",
+      "img_proyecto": "https://cv-lazarte-julio.web.app/assets/proyectos/clientes.svg",
+      "lenguajes": "Python ETL - MotherDuck - FastAPI - React - scikit-learn",
+      "best_project": "True"
+    },
+    {
+      "id": 2003,
+      "fecha": "Diciembre 2026",
+      "proyectos": "Análisis de Proveedores",
+      "usuario_id": 1,
+      "project_type": "BI & AI Agent",
+      "descripcion": "Detecta proveedores, familias y artículos que vienen cayendo. Suma cobertura de stock, ciclo de caja, reportes en Excel y agente BI. Proyecto privado para una cadena de supermercados.",
+      "img_proyecto": "https://cv-lazarte-julio.web.app/assets/proyectos/proveedores.svg",
+      "lenguajes": "Python ETL - MotherDuck - FastAPI - React",
+      "best_project": "True"
+    },
+    {
       "id": 987,
       "fecha": "November 2024",
       "proyectos": "Sentiment classifier",

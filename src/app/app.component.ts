@@ -3,6 +3,7 @@ import { Experiencia, Proyecto } from './datos/cv.model';
 import { DatajsonService } from './shared/datajson.service';
 
 const TIPOS: Record<string, string> = {
+  'BI & AI Agent': 'BI y agentes',
   'Data Science project': 'Ciencia de datos',
   'Machine Learning project': 'Machine learning',
   MLOps: 'Machine learning',
