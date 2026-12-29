@@ -148,10 +148,3 @@ export function normalizarCv(crudo: unknown): Cv {
     }),
   };
 }
-
-/** Años cumplidos. Compara partes de la fecha para no depender de la zona horaria. */
-export function edad(nacimiento: string, hoy: Date): number {
-  const [a, m, d] = nacimiento.split('-').map(Number);
-  const mes = hoy.getMonth() + 1;
-  return hoy.getFullYear() - a - (mes > m || (mes === m && hoy.getDate() >= d) ? 0 : 1);
-}

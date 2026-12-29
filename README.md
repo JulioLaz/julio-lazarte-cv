@@ -47,5 +47,7 @@ Compila antes de publicar (`predeploy` en `firebase.json`). El comando anterior,
 - `url_cv_es` y `url_cv_en` pasaron de `about.component.ts` a `app.component.ts`.
 - `DatajsonService.getData()` se reemplazó por `DatajsonService.cv`, con los datos ya validados.
 - Los porcentajes de habilidades siguen en `cv.json` pero no se muestran. Para verlos, `mostrarPorcentajes = true` en `app.component.ts`.
-- La voz se reproduce solo al tocar el botón.
+- Se quitó la presentación con voz sintética (botón, `alternarVoz()` y `presentacion.ts`). Se recupera desde el commit `a5a4c47`.
+- Se quitó la edad de la página y el campo `edad` de `cv.json` y `cv_reducido.json`.
+- La foto de portada es fija (`src/assets/img/julio-retrato.webp`); se quitó la animación de la anterior.
 - Se eliminó el generador de PDF (`cv-pdf`), que no estaba en ninguna página y tenía la descarga desactivada.

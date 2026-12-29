@@ -98,10 +98,6 @@ async function cola(lista, pausa = 0) {
 }
 await Promise.all([cola(wiki, 700), ...Array.from({ length: 4 }, () => cola(resto))]);
 
-// Foto de portada: imagen fija para el primer render y animación aparte.
-await sharp('src/assets/julio.gif').webp({ quality: 82 }).toFile(`${DIR}/julio.webp`);
-await sharp('src/assets/julio.gif', { animated: true }).webp({ quality: 60, loop: 1 }).toFile(`${DIR}/julio-anim.webp`);
-
 const ordenado = Object.fromEntries(Object.entries(mapa).sort(([a], [b]) => (a < b ? -1 : 1)));
 // Archivos generados que ya nadie usa.
 const usados = new Set(Object.values(mapa).filter(Boolean).flatMap((m) => [m.src, m.anim]).filter(Boolean).map((r) => r.split('/').pop()));

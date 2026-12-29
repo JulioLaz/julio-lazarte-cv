@@ -89,10 +89,10 @@ caso('23 portapapeles denegado: muestra la dirección', async (p) => {
   await clicTexto(p, 'button', 'Copiar dirección');
   await p.waitForFunction((e) => document.querySelector('#contacto .nota').textContent.includes('No se pudo copiar') && document.querySelector('#contacto .nota').textContent.includes(e), {}, cv.persona[0].email);
 });
-caso('24 navegador sin síntesis de voz', { antes: () => { delete window.speechSynthesis; Object.defineProperty(window, 'speechSynthesis', { value: undefined }); } }, async (p) => {
+caso('24 navegador sin síntesis de voz: carga igual y no ofrece audio', { antes: () => { delete window.speechSynthesis; Object.defineProperty(window, 'speechSynthesis', { value: undefined }); } }, async (p) => {
   await hidratada(p);
-  await p.click('.boton-voz');
-  await p.waitForFunction(() => document.querySelector('.foto .nota').textContent.includes('no puede leer'));
+  assert.ok(await p.$('.foto img'));
+  assert.ok(!/escuchar|audio/i.test(await texto(p)));
 });
 caso('25 navegador sin IntersectionObserver', { antes: () => { delete window.IntersectionObserver; } }, async (p) => {
   await hidratada(p);

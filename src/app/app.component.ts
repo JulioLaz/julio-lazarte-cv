@@ -1,6 +1,5 @@
 import { AfterViewInit, ChangeDetectorRef, Component, NgZone, OnDestroy } from '@angular/core';
-import { edad, Experiencia, Proyecto } from './datos/cv.model';
-import { PRESENTACION } from './datos/presentacion';
+import { Experiencia, Proyecto } from './datos/cv.model';
 import { DatajsonService } from './shared/datajson.service';
 
 const TIPOS: Record<string, string> = {
@@ -33,7 +32,6 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   readonly mailto = this.cv.persona.email
     ? `mailto:${this.cv.persona.email}?subject=${encodeURIComponent('Consulta de servicios BI/Data Science')}`
     : this.linkedin;
-  readonly edad = edad('1978-02-16', new Date());
 
   readonly categorias = [TODOS, ...new Set(this.cv.proyectos.map((p) => this.categoria(p)))];
   filtro = TODOS;
@@ -45,11 +43,11 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   readonly hasta = new Date().getFullYear();
   readonly desde = Math.min(this.hasta - 1, ...this.cv.experiencia.map((e) => e.inicio ?? this.hasta));
 
-  foto = 'assets/img/julio.webp';
+  /** Para cambiar la foto: imagen cuadrada de 400 px con un nombre nuevo, así no queda la anterior en caché. */
+  readonly foto = 'assets/img/julio-retrato.webp';
   activa = '';
   frase = 0;
   copiado: '' | 'si' | 'no' = '';
-  voz: 'inactiva' | 'hablando' | 'no-disponible' = 'inactiva';
 
   private observador?: IntersectionObserver;
   private reloj?: ReturnType<typeof setInterval>;
@@ -73,16 +71,6 @@ export class AppComponent implements AfterViewInit, OnDestroy {
       });
     }
     const animar = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (animar) {
-      // El gesto de la foto se descarga al final y se reproduce una vez.
-      const gesto = () => {
-        const img = new Image();
-        img.onload = () => this.zona.run(() => (this.foto = img.src));
-        img.src = 'assets/img/julio-anim.webp';
-      };
-      if (document.readyState === 'complete') gesto();
-      else window.addEventListener('load', gesto, { once: true });
-    }
     if (this.cv.frases.length > 1 && animar) {
       this.zona.runOutsideAngular(() => {
         this.reloj = setInterval(() => {
@@ -98,7 +86,6 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     this.observador?.disconnect();
     clearInterval(this.reloj);
     clearTimeout(this.avisoCopia);
-    if (this.voz === 'hablando') window.speechSynthesis.cancel();
   }
 
   categoria(p: Proyecto): string {
@@ -138,33 +125,6 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     }
     clearTimeout(this.avisoCopia);
     this.avisoCopia = setTimeout(() => (this.copiado = ''), 5000);
-  }
-
-  alternarVoz(): void {
-    const sintesis = typeof window !== 'undefined' ? window.speechSynthesis : undefined;
-    if (!sintesis || typeof SpeechSynthesisUtterance === 'undefined') {
-      this.voz = 'no-disponible';
-      return;
-    }
-    sintesis.cancel();
-    if (this.voz === 'hablando') {
-      this.voz = 'inactiva';
-      return;
-    }
-    const lectura = new SpeechSynthesisUtterance(PRESENTACION);
-    const voces = sintesis.getVoices().filter((v) => v.lang.startsWith('es'));
-    const preferida = ['google español', 'helena', 'paloma', 'monica']
-      .map((n) => voces.find((v) => v.name.toLowerCase().includes(n)))
-      .find(Boolean);
-    lectura.lang = 'es-ES';
-    lectura.rate = 1.1;
-    lectura.volume = 0.8;
-    lectura.voice = preferida ?? voces[0] ?? null;
-    lectura.onend = () => this.zona.run(() => (this.voz = 'inactiva'));
-    lectura.onerror = (e) =>
-      this.zona.run(() => (this.voz = e.error === 'canceled' || e.error === 'interrupted' ? 'inactiva' : 'no-disponible'));
-    this.voz = 'hablando';
-    sintesis.speak(lectura);
   }
 
   porId(_: number, item: { id: number }): number {

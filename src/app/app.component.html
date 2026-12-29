@@ -23,10 +23,6 @@
       </div>
       <figure class="foto">
         <img [src]="foto" width="200" height="200" alt="Foto de Julio Lazarte" fetchpriority="high">
-        <button type="button" class="boton-voz" (click)="alternarVoz()" [attr.aria-pressed]="voz === 'hablando'">
-          {{ voz === 'hablando' ? 'Detener audio' : 'Escuchar presentación' }}
-        </button>
-        <span role="status" class="nota">{{ voz === 'no-disponible' ? 'Este navegador no puede leer en voz alta.' : '' }}</span>
       </figure>
     </div>
   </section>
@@ -37,7 +33,6 @@
     </div>
     <dl>
       <div *ngIf="cv.persona.ciudad"><dt>Ubicación</dt><dd>{{ cv.persona.ciudad }}</dd></div>
-      <div><dt>Edad</dt><dd>{{ edad }} años</dd></div>
       <div *ngIf="cv.persona.email"><dt>Email</dt><dd>{{ cv.persona.email }}</dd></div>
     </dl>
   </section>
