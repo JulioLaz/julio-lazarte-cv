@@ -1,5 +1,5 @@
 import { AfterViewInit, ChangeDetectorRef, Component, NgZone, OnDestroy } from '@angular/core';
-import { edad, Experiencia, Proyecto } from './datos/cv.model';
+import { Experiencia, Proyecto } from './datos/cv.model';
 import { DatajsonService } from './shared/datajson.service';
 
 const TIPOS: Record<string, string> = {
@@ -32,7 +32,6 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   readonly mailto = this.cv.persona.email
     ? `mailto:${this.cv.persona.email}?subject=${encodeURIComponent('Consulta de servicios BI/Data Science')}`
     : this.linkedin;
-  readonly edad = edad('1978-02-16', new Date());
 
   readonly categorias = [TODOS, ...new Set(this.cv.proyectos.map((p) => this.categoria(p)))];
   filtro = TODOS;

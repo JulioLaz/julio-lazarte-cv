@@ -48,4 +48,5 @@ Compila antes de publicar (`predeploy` en `firebase.json`). El comando anterior,
 - `DatajsonService.getData()` se reemplazó por `DatajsonService.cv`, con los datos ya validados.
 - Los porcentajes de habilidades siguen en `cv.json` pero no se muestran. Para verlos, `mostrarPorcentajes = true` en `app.component.ts`.
 - Se quitó la presentación con voz sintética (botón, `alternarVoz()` y `presentacion.ts`). Se recupera desde el commit `a5a4c47`.
+- Se quitó la edad de la página y el campo `edad` de `cv.json` y `cv_reducido.json`.
 - Se eliminó el generador de PDF (`cv-pdf`), que no estaba en ninguna página y tenía la descarga desactivada.

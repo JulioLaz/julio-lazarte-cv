@@ -9,7 +9,7 @@ import ts from 'typescript';
 
 const fuente = fs.readFileSync('src/app/datos/cv.model.ts', 'utf8');
 const js = ts.transpileModule(fuente, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
-const { normalizarCv, urlSegura, porcentaje, edad } = await import('data:text/javascript,' + encodeURIComponent(js));
+const { normalizarCv, urlSegura, porcentaje } = await import('data:text/javascript,' + encodeURIComponent(js));
 const real = JSON.parse(fs.readFileSync('src/assets/cv.json', 'utf8'));
 
 function validar(contenido) {
@@ -47,9 +47,9 @@ test('07 fechas imposibles: se omite el inicio, no se inventa', () => {
   const [e] = normalizarCv({ educacion: [{ titlee: 'x', starte: '2020', ende: '2007' }] }).educacion;
   assert.deepEqual([e.inicio, e.fin], [null, 2007]);
 });
-test('08 la edad es correcta la víspera y el día del cumpleaños', () => {
-  assert.equal(edad('1978-02-16', new Date(2026, 1, 15, 23, 59)), 47);
-  assert.equal(edad('1978-02-16', new Date(2026, 1, 16, 0, 1)), 48);
+test('08 la edad y la fecha de nacimiento no se publican', () => {
+  for (const f of ['src/assets/cv.json', 'src/assets/cv_reducido.json', 'src/app/app.component.html', 'src/app/app.component.ts'])
+    assert.doesNotMatch(fs.readFileSync(f, 'utf8'), /\bedad\b|1978-02-16/i, f);
 });
 test('09 el validador frena JSON truncado, secciones vacías y URL inválidas, y acepta el real', () => {
   assert.equal(validar('{"persona": [').status, 1);
