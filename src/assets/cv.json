@@ -540,6 +540,7 @@
       "img_proyecto": "https://cv-lazarte-julio.web.app/assets/proyectos/cockpit-bi.svg",
       "lenguajes": "React/Vite (Vercel) - FastAPI + DuckDB (Render) - LLM: Groq/NVIDIA",
       "best_project": "True",
+      "youtube": "https://cv-lazarte-julio.web.app/assets/proyectos/demo-cockpit.mp4",
       "app": "https://cockpit-bi.vercel.app"
     },
     {
@@ -552,6 +553,7 @@
       "img_proyecto": "https://cv-lazarte-julio.web.app/assets/proyectos/clientes.svg",
       "lenguajes": "Python ETL - MotherDuck - FastAPI - React - scikit-learn",
       "best_project": "True",
+      "youtube": "https://cv-lazarte-julio.web.app/assets/proyectos/demo-clientes.mp4",
       "app": "https://clientes-web-o0mx.onrender.com/"
     },
     {
@@ -564,6 +566,7 @@
       "img_proyecto": "https://cv-lazarte-julio.web.app/assets/proyectos/proveedores.svg",
       "lenguajes": "Python ETL - MotherDuck - FastAPI - React",
       "best_project": "True",
+      "youtube": "https://cv-lazarte-julio.web.app/assets/proyectos/demo-proveedores.mp4",
       "app": "https://proveedores-web-8248.onrender.com/"
     },
     {
