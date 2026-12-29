@@ -560,10 +560,11 @@
       "proyectos": "Análisis de Proveedores",
       "usuario_id": 1,
       "project_type": "BI & AI Agent",
-      "descripcion": "Detecta proveedores, familias y artículos que vienen cayendo. Suma cobertura de stock, ciclo de caja, reportes en Excel y agente BI. Proyecto privado para una cadena de supermercados.",
+      "descripcion": "Detecta proveedores, familias y artículos que vienen cayendo. Suma cobertura de stock, ciclo de caja, reportes en Excel y agente BI. Proyecto privado para una cadena de supermercados. Acceso con clave.",
       "img_proyecto": "https://cv-lazarte-julio.web.app/assets/proyectos/proveedores.svg",
       "lenguajes": "Python ETL - MotherDuck - FastAPI - React",
-      "best_project": "True"
+      "best_project": "True",
+      "app": "https://proveedores-web-8248.onrender.com/"
     },
     {
       "id": 987,
