@@ -1,6 +1,5 @@
 import { AfterViewInit, ChangeDetectorRef, Component, NgZone, OnDestroy } from '@angular/core';
 import { edad, Experiencia, Proyecto } from './datos/cv.model';
-import { PRESENTACION } from './datos/presentacion';
 import { DatajsonService } from './shared/datajson.service';
 
 const TIPOS: Record<string, string> = {
@@ -49,7 +48,6 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   activa = '';
   frase = 0;
   copiado: '' | 'si' | 'no' = '';
-  voz: 'inactiva' | 'hablando' | 'no-disponible' = 'inactiva';
 
   private observador?: IntersectionObserver;
   private reloj?: ReturnType<typeof setInterval>;
@@ -98,7 +96,6 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     this.observador?.disconnect();
     clearInterval(this.reloj);
     clearTimeout(this.avisoCopia);
-    if (this.voz === 'hablando') window.speechSynthesis.cancel();
   }
 
   categoria(p: Proyecto): string {
@@ -138,33 +135,6 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     }
     clearTimeout(this.avisoCopia);
     this.avisoCopia = setTimeout(() => (this.copiado = ''), 5000);
-  }
-
-  alternarVoz(): void {
-    const sintesis = typeof window !== 'undefined' ? window.speechSynthesis : undefined;
-    if (!sintesis || typeof SpeechSynthesisUtterance === 'undefined') {
-      this.voz = 'no-disponible';
-      return;
-    }
-    sintesis.cancel();
-    if (this.voz === 'hablando') {
-      this.voz = 'inactiva';
-      return;
-    }
-    const lectura = new SpeechSynthesisUtterance(PRESENTACION);
-    const voces = sintesis.getVoices().filter((v) => v.lang.startsWith('es'));
-    const preferida = ['google español', 'helena', 'paloma', 'monica']
-      .map((n) => voces.find((v) => v.name.toLowerCase().includes(n)))
-      .find(Boolean);
-    lectura.lang = 'es-ES';
-    lectura.rate = 1.1;
-    lectura.volume = 0.8;
-    lectura.voice = preferida ?? voces[0] ?? null;
-    lectura.onend = () => this.zona.run(() => (this.voz = 'inactiva'));
-    lectura.onerror = (e) =>
-      this.zona.run(() => (this.voz = e.error === 'canceled' || e.error === 'interrupted' ? 'inactiva' : 'no-disponible'));
-    this.voz = 'hablando';
-    sintesis.speak(lectura);
   }
 
   porId(_: number, item: { id: number }): number {
