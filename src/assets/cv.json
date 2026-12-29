@@ -548,10 +548,11 @@
       "proyectos": "Análisis de Clientes",
       "usuario_id": 1,
       "project_type": "BI & AI Agent",
-      "descripcion": "Segmentación con K-means, Pareto, retención y campañas medidas contra un grupo de control, con agente de consultas en lenguaje natural. Proyecto privado para una cadena de supermercados.",
+      "descripcion": "Segmentación con K-means, Pareto, retención y campañas medidas contra un grupo de control, con agente de consultas en lenguaje natural. Proyecto privado para una cadena de supermercados. Acceso con clave.",
       "img_proyecto": "https://cv-lazarte-julio.web.app/assets/proyectos/clientes.svg",
       "lenguajes": "Python ETL - MotherDuck - FastAPI - React - scikit-learn",
-      "best_project": "True"
+      "best_project": "True",
+      "app": "https://clientes-web-o0mx.onrender.com/"
     },
     {
       "id": 2003,
