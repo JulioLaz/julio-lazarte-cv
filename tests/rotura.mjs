@@ -31,7 +31,7 @@ async function recorrer(p) {
 }
 const clicTexto = (p, sel, t) => p.evaluate((s, x) => [...document.querySelectorAll(s)].find((e) => e.textContent.includes(x)).click(), sel, t);
 
-caso('11 JavaScript desactivado: CV completo, 24 proyectos y contacto', { js: false }, async (p) => {
+caso('11 JavaScript desactivado: CV completo, todos los proyectos y contacto', { js: false }, async (p) => {
   const r = await p.evaluate(() => ({ n: document.querySelectorAll('.proyecto').length, m: document.querySelectorAll('a[href^="mailto:"]').length }));
   assert.equal(r.n, cv.proyectos.length);
   assert.ok(r.m >= 2);
@@ -42,24 +42,25 @@ caso('14 fallan todas las imágenes: iniciales, ningún icono roto', { bloquear:
   await hidratada(p);
   await recorrer(p);
   assert.equal(await p.evaluate(() => [...document.querySelectorAll('app-imagen img')].filter((i) => i.complete && !i.naturalWidth).length), 0);
-  assert.ok(await p.evaluate(() => document.querySelectorAll('.iniciales').length) > 50, 'no se recorrieron las imágenes');
+  assert.ok(await p.evaluate(() => document.querySelectorAll('.iniciales').length) > 8, 'no se recorrieron las imágenes');
 });
 caso('15 todos los servidores externos caídos: cero peticiones externas', async (p, ctx) => {
   await hidratada(p);
   await recorrer(p);
-  assert.ok(ctx.pedidas.filter((u) => u.includes('/assets/img/')).length > 50, 'no se recorrieron las imágenes');
+  assert.ok(ctx.pedidas.filter((u) => u.includes('/assets/img/')).length > 8, 'no se recorrieron las imágenes');
   assert.deepEqual(ctx.pedidas.filter((u) => /^http/.test(u) && !u.startsWith(url)), []);
 });
 caso('16 /assets/cv.json inaccesible: la app no depende de esa petición', { bloquear: /cv\.json/ }, async (p, ctx) => {
   await hidratada(p);
   assert.equal(ctx.pedidas.filter((u) => u.includes('cv.json')).length, 0);
 });
-caso('17 se corta la red después de cargar: filtros y menú funcionan', async (p) => {
+caso('17 se corta la red después de cargar: el archivo de proyectos y el menú funcionan', async (p) => {
   await hidratada(p);
   await p.setOfflineMode(true);
-  await clicTexto(p, '.filtros button', 'Desarrollo');
-  await p.waitForSelector('.filtros button[aria-pressed="true"]');
-  assert.ok((await p.$$('.proyecto')).length > 0);
+  await clicTexto(p, 'summary', 'proyectos más');
+  assert.ok(await p.$('details.mas[open] .archivo li'));
+  await p.click('.barra nav a[href="#trayectoria"]');
+  await p.waitForFunction(() => Math.abs(document.getElementById('trayectoria').getBoundingClientRect().top) < 150, { timeout: 5000 });
 });
 caso('18 red de 50 kB/s con 400 ms de latencia: texto visible antes de 3 s', { red: { latency: 400, down: 50000 } }, async (p) => {
   const fcp = await p.evaluate(() => performance.getEntriesByName('first-contentful-paint')[0].startTime);
@@ -71,9 +72,9 @@ caso('19 rutas antiguas /about y /carousel', async (p) => {
 caso('20 ruta inexistente, ruta hostil y ancla inexistente', async (p) => {
   for (const r of ['/no/existe', '/%E0%A4%A', '/<script>alert(1)</script>', '/#nada']) { await p.goto(url + r); assert.match(await texto(p), /Cucher Mercados/); }
 });
-caso('21 200 clics seguidos en los filtros: sin duplicados ni errores', async (p) => {
+caso('21 200 clics seguidos en los desplegables: sin duplicados ni errores', async (p) => {
   await hidratada(p);
-  await p.evaluate(() => { for (let i = 0; i < 200; i++) { const b = document.querySelectorAll('.filtros button'); b[i % b.length].click(); } document.querySelector('.filtros button').click(); });
+  await p.evaluate(() => { const s = document.querySelectorAll('summary'); for (let i = 0; i < 200; i++) s[i % s.length].click(); });
   await espera(200);
   assert.equal((await p.$$('.proyecto')).length, cv.proyectos.length);
 });
@@ -96,8 +97,8 @@ caso('24 navegador sin síntesis de voz: carga igual y no ofrece audio', { antes
 });
 caso('25 navegador sin IntersectionObserver', { antes: () => { delete window.IntersectionObserver; } }, async (p) => {
   await hidratada(p);
-  await clicTexto(p, '.filtros button', 'Machine learning');
-  await p.waitForSelector('.filtros button[aria-pressed="true"]');
+  await clicTexto(p, 'summary', 'proyectos más');
+  assert.ok(await p.$('details.mas[open]'));
 });
 caso('26 25 pestañas a la vez', { vacia: true }, async () => {
   const c = await navegador.createBrowserContext();
@@ -131,8 +132,10 @@ caso('29 móvil: proyectos, CV y contacto a un toque, y botones de al menos 44 p
 });
 caso('30 contrato: siguen presentes todos los enlaces de proyectos y los PDF; ningún enlace inseguro', { js: false }, async (p) => {
   const hrefs = new Set(await p.evaluate(() => [...document.querySelectorAll('a')].map((a) => a.getAttribute('href'))));
+  const videos = new Set(await p.evaluate(() => [...document.querySelectorAll('video')].map((v) => v.getAttribute('src'))));
+  const propio = (u) => u.replace('https://cv-lazarte-julio.web.app/', '');
   const esperados = cv.proyectos.flatMap((x) => [x.url_proyecto, x.url_presentacion, x.youtube, x.demo_caida ? '' : x.app]).filter(Boolean);
-  assert.deepEqual(esperados.filter((h) => !hrefs.has(h)), []);
+  assert.deepEqual(esperados.filter((h) => !hrefs.has(h) && !videos.has(propio(h))), []);
   assert.equal([...hrefs].filter((h) => h?.includes('drive.google.com/file/d/1Frn7') || h?.includes('drive.google.com/file/d/1iVRX')).length, 2);
   assert.ok([...hrefs].every((h) => /^(https?:|mailto:|#)/.test(h)));
 });

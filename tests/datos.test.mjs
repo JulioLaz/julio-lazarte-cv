@@ -9,7 +9,7 @@ import ts from 'typescript';
 
 const fuente = fs.readFileSync('src/app/datos/cv.model.ts', 'utf8');
 const js = ts.transpileModule(fuente, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
-const { normalizarCv, urlSegura, porcentaje } = await import('data:text/javascript,' + encodeURIComponent(js));
+const { normalizarCv, urlSegura, rutaLocal } = await import('data:text/javascript,' + encodeURIComponent(js));
 const real = JSON.parse(fs.readFileSync('src/assets/cv.json', 'utf8'));
 
 function validar(contenido) {
@@ -40,8 +40,9 @@ test('05 URL javascript:, data: o mal escrita nunca llega a un enlace', () => {
   for (const u of ['javascript:alert(1)', 'data:text/html,x', 'www.sin-protocolo.com', '', null, {}]) assert.equal(urlSegura(u), '');
   assert.equal(urlSegura(' https://a.com '), 'https://a.com');
 });
-test('06 porcentajes fuera de rango o de otro tipo', () => {
-  assert.deepEqual([150, -5, '80%', 'abc', NaN, null].map(porcentaje), [100, 0, 80, 0, 0, 0]);
+test('06 la portada de un video solo puede ser un archivo propio de assets', () => {
+  assert.equal(rutaLocal('assets/proyectos/a.webp'), 'assets/proyectos/a.webp');
+  for (const x of ['https://otro.com/a.webp', 'assets/../secreto.webp', '/assets/a.webp', 'javascript:1', null]) assert.equal(rutaLocal(x), '', String(x));
 });
 test('07 fechas imposibles: se omite el inicio, no se inventa', () => {
   const [e] = normalizarCv({ educacion: [{ titlee: 'x', starte: '2020', ende: '2007' }] }).educacion;
@@ -59,6 +60,6 @@ test('09 el validador frena JSON truncado, secciones vacías y URL inválidas, y
 });
 test('10 contrato: ningún registro del cv.json real se pierde al normalizar', () => {
   const cv = normalizarCv(real);
-  const pares = { proyectos: 'proyectos', experiencia: 'experiencia', educacion: 'educacion', cursos: 'cursos', servicios: 'servicios', frases: 'frases', idiomas: 'idiomas', hard_andsskills: 'habilidades', skill_social: 'sociales' };
+  const pares = { proyectos: 'proyectos', experiencia: 'experiencia', educacion: 'educacion', cursos: 'cursos', servicios: 'servicios', metricas: 'metricas', stack: 'stack', idiomas: 'idiomas' };
   for (const [a, b] of Object.entries(pares)) assert.equal(cv[b].length, real[a].length, a);
 });

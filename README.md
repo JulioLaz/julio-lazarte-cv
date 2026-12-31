@@ -22,6 +22,19 @@ Web en Angular 16 publicada en https://cv-lazarte-julio.web.app. El HTML se gene
 
 `npm run build` se detiene si `cv.json` tiene un error y avisa si hay fechas imposibles.
 
+### Cómo se arma la página
+
+| Sección de `cv.json` | Qué muestra |
+|---|---|
+| `persona` | `titular` (título grande), `bajada` y `about_me` |
+| `metricas` | Las cifras de la portada: `valor` y `texto` |
+| `proyectos` | Con `"caso"`: se cuenta en detalle con su video. Con `"seleccion": true`: tarjeta. El resto: lista plegada |
+| `experiencia` | `logros`, `internos` y `stack` son opcionales; `"anterior": true` la pliega |
+| `educacion` | `"principal": true` queda a la vista |
+| `stack` | Grupos de tecnologías |
+
+El video de un caso es el campo `youtube` y su portada, `caso.poster` (archivo dentro de `assets/`).
+
 ### Campos opcionales nuevos
 
 - `"demo_caida": true` en un proyecto: muestra "Demo fuera de línea" en lugar del enlace de `app`.
@@ -46,7 +59,6 @@ Compila antes de publicar (`predeploy` en `firebase.json`). El comando anterior,
 - `/about` y `/carousel` siguen abriendo la web completa, sin el enrutador de Angular.
 - `url_cv_es` y `url_cv_en` pasaron de `about.component.ts` a `app.component.ts`.
 - `DatajsonService.getData()` se reemplazó por `DatajsonService.cv`, con los datos ya validados.
-- Los porcentajes de habilidades siguen en `cv.json` pero no se muestran. Para verlos, `mostrarPorcentajes = true` en `app.component.ts`.
 - Se quitó la presentación con voz sintética (botón, `alternarVoz()` y `presentacion.ts`). Se recupera desde el commit `a5a4c47`.
 - Se quitó la edad de la página y el campo `edad` de `cv.json` y `cv_reducido.json`.
 - La foto de portada es fija (`src/assets/img/julio-retrato.webp`); se quitó la animación de la anterior.

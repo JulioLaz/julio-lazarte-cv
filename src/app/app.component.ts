@@ -1,14 +1,8 @@
-import { AfterViewInit, ChangeDetectorRef, Component, NgZone, OnDestroy } from '@angular/core';
-import { Experiencia, Proyecto } from './datos/cv.model';
+import { AfterViewInit, Component, NgZone, OnDestroy } from '@angular/core';
+import { Proyecto } from './datos/cv.model';
 import { DatajsonService } from './shared/datajson.service';
 
-const TIPOS: Record<string, string> = {
-  'BI & AI Agent': 'BI y agentes',
-  'Data Science project': 'Ciencia de datos',
-  'Machine Learning project': 'Machine learning',
-  MLOps: 'Machine learning',
-};
-const TODOS = 'Todos';
+const SITIO = 'https://cv-lazarte-julio.web.app/';
 
 @Component({ selector: 'app-root', templateUrl: './app.component.html' })
 export class AppComponent implements AfterViewInit, OnDestroy {
@@ -17,98 +11,70 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   readonly url_cv_en = 'https://drive.google.com/file/d/1iVRX_S08NqTAuqjFV8aljnttKvADRMWB/view?usp=sharing';
   readonly linkedin = 'https://www.linkedin.com/in/juliodatascientist';
   readonly github = 'https://github.com/JulioLaz';
-  readonly youtube = 'https://www.youtube.com/channel/UC0e27iTdQOx_cWnbppGaptA';
-  /** Los porcentajes siguen en cv.json; con true vuelven a verse junto a cada habilidad. */
-  readonly mostrarPorcentajes = false;
 
   readonly secciones = [
-    { id: 'servicios', nombre: 'Servicios' },
-    { id: 'proyectos', nombre: 'Proyectos' },
-    { id: 'trayectoria', nombre: 'Trayectoria' },
+    { id: 'proyectos', nombre: 'Casos' },
+    { id: 'trayectoria', nombre: 'Experiencia' },
+    { id: 'habilidades', nombre: 'Stack' },
     { id: 'formacion', nombre: 'Formación' },
-    { id: 'habilidades', nombre: 'Habilidades' },
+    { id: 'contacto', nombre: 'Contacto' },
   ];
 
   readonly cv = this.datos.cv;
   readonly mailto = this.cv.persona.email
-    ? `mailto:${this.cv.persona.email}?subject=${encodeURIComponent('Consulta de servicios BI/Data Science')}`
+    ? `mailto:${this.cv.persona.email}?subject=${encodeURIComponent('Contacto desde tu CV')}`
     : this.linkedin;
 
-  readonly categorias = [TODOS, ...new Set(this.cv.proyectos.map((p) => this.categoria(p)))];
-  filtro = TODOS;
-  readonly destacados = this.cv.proyectos.filter((p) => p.destacado);
-  private readonly demas = this.cv.proyectos.filter((p) => !p.destacado);
-  readonly recientes = this.demas.slice(0, 4);
-  readonly anteriores = this.demas.slice(4);
+  /** Los proyectos con "caso" se cuentan en detalle; los de "seleccion", en tarjetas; el resto, en lista. */
+  readonly casos = this.cv.proyectos.filter((p) => p.caso);
+  readonly seleccion = this.cv.proyectos.filter((p) => !p.caso && p.seleccion);
+  readonly archivo = this.cv.proyectos.filter((p) => !p.caso && !p.seleccion);
 
-  readonly hasta = new Date().getFullYear();
-  readonly desde = Math.min(this.hasta - 1, ...this.cv.experiencia.map((e) => e.inicio ?? this.hasta));
+  readonly puestos = this.cv.experiencia.filter((e) => !e.anterior);
+  readonly previos = this.cv.experiencia.filter((e) => e.anterior);
+  readonly estudios = this.cv.educacion.filter((e) => e.principal);
+  readonly otrosEstudios = this.cv.educacion.filter((e) => !e.principal);
 
   /** Para cambiar la foto: imagen cuadrada de 400 px con un nombre nuevo, así no queda la anterior en caché. */
   readonly foto = 'assets/img/julio-retrato.webp';
   activa = '';
-  frase = 0;
   copiado: '' | 'si' | 'no' = '';
 
   private observador?: IntersectionObserver;
-  private reloj?: ReturnType<typeof setInterval>;
   private avisoCopia?: ReturnType<typeof setTimeout>;
 
-  constructor(private datos: DatajsonService, private zona: NgZone, private cambios: ChangeDetectorRef) {}
+  constructor(private datos: DatajsonService, private zona: NgZone) {}
 
   ngAfterViewInit(): void {
-    if (typeof window === 'undefined') return; // durante la generación del HTML no hay navegador
-    if ('IntersectionObserver' in window) {
-      this.observador = new IntersectionObserver(
-        (entradas) => {
-          const visible = entradas.find((e) => e.isIntersecting);
-          if (visible) this.zona.run(() => (this.activa = visible.target.id));
-        },
-        { rootMargin: '-30% 0px -60% 0px' },
-      );
-      this.secciones.forEach((s) => {
-        const el = document.getElementById(s.id);
-        if (el) this.observador?.observe(el);
-      });
-    }
-    const animar = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (this.cv.frases.length > 1 && animar) {
-      this.zona.runOutsideAngular(() => {
-        this.reloj = setInterval(() => {
-          if (document.hidden) return;
-          this.frase = (this.frase + 1) % this.cv.frases.length;
-          this.cambios.detectChanges();
-        }, 8000);
-      });
-    }
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+    this.observador = new IntersectionObserver(
+      (entradas) => {
+        const visible = entradas.find((e) => e.isIntersecting);
+        if (visible) this.zona.run(() => (this.activa = visible.target.id));
+      },
+      { rootMargin: '-30% 0px -60% 0px' },
+    );
+    // La portada también se observa: al volver arriba no queda marcada la última sección.
+    [{ id: 'inicio' }, ...this.secciones].forEach((s) => {
+      const el = document.getElementById(s.id);
+      if (el) this.observador?.observe(el);
+    });
   }
 
   ngOnDestroy(): void {
     this.observador?.disconnect();
-    clearInterval(this.reloj);
     clearTimeout(this.avisoCopia);
   }
 
-  categoria(p: Proyecto): string {
-    return TIPOS[p.tipo] ?? 'Desarrollo';
+  /** Los archivos del propio sitio se piden con ruta relativa: así también funcionan en local. */
+  propio(url: string): string {
+    return url.startsWith(SITIO) ? url.slice(SITIO.length) : url;
   }
 
-  get filtrados(): Proyecto[] {
-    return this.cv.proyectos.filter((p) => this.categoria(p) === this.filtro);
-  }
-
-  cantidad(categoria: string): number {
-    return categoria === TODOS ? this.cv.proyectos.length : this.cv.proyectos.filter((p) => this.categoria(p) === categoria).length;
-  }
-
-  /** Posición de la barra en la línea de tiempo, en porcentaje. */
-  barra(e: Experiencia): { izquierda: number; ancho: number } | null {
-    const fin = e.actual ? this.hasta : e.fin;
-    const inicio = e.inicio ?? fin;
-    if (inicio === null || fin === null) return null;
-    const total = this.hasta - this.desde;
-    const izquierda = ((inicio - this.desde) / total) * 100;
-    return { izquierda: Math.min(izquierda, 98), ancho: Math.max(2, Math.min(100, ((fin - this.desde) / total) * 100) - izquierda) };
+  pedirAcceso(p: Proyecto): string {
+    return this.cv.persona.email
+      ? `mailto:${this.cv.persona.email}?subject=${encodeURIComponent('Acceso a ' + p.nombre)}`
+      : this.linkedin;
   }
 
   periodo(e: { inicio: number | null; fin: number | null; actual?: boolean }): string {

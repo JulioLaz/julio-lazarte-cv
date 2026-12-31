@@ -2,15 +2,18 @@
  * Contrato de cv.json. Los nombres de campo del JSON son los históricos y no cambian:
  * editar cv.json sigue siendo la única forma de actualizar el contenido.
  */
-export interface Educacion { id: number; titulo: string; escuela: string; ciudad: string; duracion: string; inicio: number | null; fin: number | null; estado: string; imagen: string; url: string; }
+export interface Metrica { id: number; valor: string; texto: string; }
+export interface Stack { id: number; titulo: string; items: string[]; }
+export interface Caso { problema: string; hechos: string[]; prueba: string; stack: string[]; accion: string; nota: string; privado: boolean; poster: string; }
+export interface Interno { titulo: string; texto: string; }
+export interface Educacion { id: number; titulo: string; escuela: string; ciudad: string; duracion: string; inicio: number | null; fin: number | null; estado: string; imagen: string; url: string; principal: boolean; }
 export interface Curso { id: number; nombre: string; descripcion: string; imagen: string; }
-export interface Experiencia { id: number; lugar: string; cargo: string; ciudad: string; descripcion: string; inicio: number | null; fin: number | null; actual: boolean; }
-export interface Habilidad { id: number; nombre: string; imagen: string; porcentaje: number; }
+export interface Experiencia { id: number; lugar: string; cargo: string; ciudad: string; descripcion: string; inicio: number | null; fin: number | null; actual: boolean; periodo: string; logros: string[]; internos: Interno[]; stack: string[]; anterior: boolean; }
+export interface Idioma { id: number; nombre: string; }
 export interface Servicio { id: number; titulo: string; descripcion: string; }
-export interface Frase { id: number; texto: string; autor: string; }
-export interface Proyecto { id: number; nombre: string; tipo: string; descripcion: string; fecha: string; tecnologias: string; imagen: string; destacado: boolean; codigo: string; presentacion: string; video: string; demo: string; demoCaida: boolean; }
-export interface Persona { nombre: string; apellido: string; titulo: string; email: string; ciudad: string; sobreMi: string[]; }
-export interface Cv { persona: Persona; servicios: Servicio[]; proyectos: Proyecto[]; experiencia: Experiencia[]; educacion: Educacion[]; cursos: Curso[]; habilidades: Habilidad[]; sociales: Habilidad[]; idiomas: Habilidad[]; frases: Frase[]; }
+export interface Proyecto { id: number; nombre: string; tipo: string; descripcion: string; fecha: string; tecnologias: string; imagen: string; codigo: string; presentacion: string; video: string; demo: string; demoCaida: boolean; seleccion: boolean; caso: Caso | null; }
+export interface Persona { nombre: string; apellido: string; titulo: string; titular: string; bajada: string; email: string; ciudad: string; sobreMi: string[]; }
+export interface Cv { persona: Persona; servicios: Servicio[]; proyectos: Proyecto[]; experiencia: Experiencia[]; educacion: Educacion[]; cursos: Curso[]; metricas: Metrica[]; stack: Stack[]; idiomas: Idioma[]; }
 
 type Fila = Record<string, unknown>;
 
@@ -28,9 +31,26 @@ export function urlSegura(v: unknown): string {
   }
 }
 
-export function porcentaje(v: unknown): number {
-  const n = parseFloat(texto(v));
-  return Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : 0;
+const lista = (v: unknown): string[] => (Array.isArray(v) ? v.map(texto).filter(Boolean) : []);
+
+/** Archivo propio dentro de assets/: ni URL externas ni rutas que salgan de la carpeta. */
+export function rutaLocal(v: unknown): string {
+  const t = texto(v);
+  return /^assets\/[\w/-]+\.(webp|png|jpg)$/.test(t) ? t : '';
+}
+
+function caso(v: unknown): Caso | null {
+  if (!esObjeto(v) || !texto(v['problema'])) return null;
+  return {
+    problema: texto(v['problema']),
+    hechos: lista(v['hechos']),
+    prueba: texto(v['prueba']),
+    stack: lista(v['stack']),
+    accion: texto(v['accion']) || 'Abrir la app',
+    nota: texto(v['nota']),
+    privado: v['privado'] === true,
+    poster: rutaLocal(v['poster']),
+  };
 }
 
 export function anio(v: unknown): number | null {
@@ -63,11 +83,6 @@ function filas<T extends { id: number }>(origen: unknown, crear: (f: Fila) => Om
   return salida;
 }
 
-const habilidad = (f: Fila) => {
-  const nombre = texto(f['nombre']);
-  return nombre ? { nombre, imagen: urlSegura(f['imgurl']), porcentaje: porcentaje(f['porcentaje']) } : null;
-};
-
 /** Convierte cualquier entrada, incluso corrupta, en un Cv que la interfaz siempre puede pintar. */
 export function normalizarCv(crudo: unknown): Cv {
   const d: Fila = esObjeto(crudo) ? crudo : {};
@@ -78,7 +93,9 @@ export function normalizarCv(crudo: unknown): Cv {
     persona: {
       nombre: texto(p['nombre']) || 'Julio Alberto',
       apellido: texto(p['apellido']) || 'Lazarte',
-      titulo: texto(p['title']) || 'Data Scientist & BI Analyst',
+      titulo: texto(p['title']) || 'Data Scientist & BI Lead',
+      titular: texto(p['titular']) || 'Convierto datos en decisiones',
+      bajada: texto(p['bajada']),
       email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : '',
       ciudad: texto(p['city']),
       sobreMi: texto(p['about_me']).split(/\n+/).map((t) => t.trim()).filter(Boolean),
@@ -97,7 +114,8 @@ export function normalizarCv(crudo: unknown): Cv {
             fecha: texto(f['fecha']),
             tecnologias: texto(f['lenguajes']),
             imagen: urlSegura(f['img_proyecto']),
-            destacado: f['best_project'] === 'True' || f['best_project'] === true,
+            seleccion: f['seleccion'] === true,
+            caso: caso(f['caso']),
             codigo: urlSegura(f['url_proyecto']),
             presentacion: urlSegura(f['url_presentacion']),
             video: urlSegura(f['youtube']),
@@ -117,6 +135,14 @@ export function normalizarCv(crudo: unknown): Cv {
             descripcion: texto(f['descripcione']),
             ...rango(f['starte'], f['ende']),
             actual: /^(present|presente|actual|actualidad)$/i.test(texto(f['ende'])),
+            periodo: texto(f['periodo']),
+            logros: lista(f['logros']),
+            internos: (Array.isArray(f['internos']) ? f['internos'] : [])
+              .filter(esObjeto)
+              .map((i) => ({ titulo: texto(i['titulo']), texto: texto(i['texto']) }))
+              .filter((i) => i.titulo),
+            stack: lista(f['stack']),
+            anterior: f['anterior'] === true,
           }
         : null;
     }),
@@ -132,6 +158,7 @@ export function normalizarCv(crudo: unknown): Cv {
             estado: texto(f['estadoe']),
             imagen: urlSegura(f['imge']),
             url: f['enlace_caido'] === true ? '' : urlSegura(f['url']),
+            principal: f['principal'] === true,
           }
         : null;
     }),
@@ -139,12 +166,17 @@ export function normalizarCv(crudo: unknown): Cv {
       const nombre = texto(f['cursos']);
       return nombre ? { nombre, descripcion: texto(f['descripcion']), imagen: urlSegura(f['img_curso']) } : null;
     }),
-    habilidades: filas<Habilidad>(d['hard_andsskills'], habilidad),
-    sociales: filas<Habilidad>(d['skill_social'], habilidad),
-    idiomas: filas<Habilidad>(d['idiomas'], habilidad),
-    frases: filas<Frase>(d['frases'], (f) => {
-      const t = texto(f['frases']).replace(/^["“]+|["”]+$/g, '');
-      return t ? { texto: t, autor: texto(f['autor']) } : null;
+    metricas: filas<Metrica>(d['metricas'], (f) => {
+      const valor = texto(f['valor']);
+      return valor ? { valor, texto: texto(f['texto']) } : null;
+    }),
+    stack: filas<Stack>(d['stack'], (f) => {
+      const titulo = texto(f['titulo']);
+      return titulo ? { titulo, items: lista(f['items']) } : null;
+    }),
+    idiomas: filas<Idioma>(d['idiomas'], (f) => {
+      const nombre = texto(f['nombre']);
+      return nombre ? { nombre } : null;
     }),
   };
 }

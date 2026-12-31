@@ -4,7 +4,7 @@ import fs from 'node:fs';
 const archivo = process.argv[2] ?? 'src/assets/cv.json';
 const OBLIGATORIO = {
   persona: 'nombre', servicios: 'titulo', proyectos: 'proyectos', experiencia: 'cargoe', educacion: 'titlee',
-  cursos: 'cursos', hard_andsskills: 'nombre', skill_social: 'nombre', idiomas: 'nombre', frases: 'frases',
+  cursos: 'cursos', idiomas: 'nombre', metricas: 'valor', stack: 'titulo',
 };
 const CAMPOS_URL = ['imge', 'img_curso', 'imgurl', 'img_proyecto', 'url', 'url_proyecto', 'url_presentacion', 'youtube', 'app'];
 const errores = [];
@@ -43,7 +43,6 @@ for (const [seccion, campo] of Object.entries(OBLIGATORIO)) {
     if (ids.has(x.id)) avisos.push(`${donde}: id ${x.id} repetido`);
     ids.add(x.id);
     for (const c of CAMPOS_URL) if (x[c] && !esUrl(x[c])) errores.push(`${donde}: "${c}" no es una URL http(s)`);
-    if ('porcentaje' in x && !(Number(x.porcentaje) >= 0 && Number(x.porcentaje) <= 100)) errores.push(`${donde}: porcentaje fuera de 0-100`);
     if (Number(x.starte) > Number(x.ende)) avisos.push(`${donde}: empieza en ${x.starte} y termina en ${x.ende}`);
     if (x.estadoe === 'Cursando' && Number(x.ende) < new Date().getFullYear()) avisos.push(`${donde}: figura "Cursando" pero terminó en ${x.ende}`);
   });
