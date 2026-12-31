@@ -6,6 +6,7 @@
     "start": "ng serve",
     "watch": "ng build --watch --configuration development",
     "build": "node scripts/validar-cv.mjs && ng run cv_json:prerender",
+    "pdf": "node scripts/pdf.mjs",
     "imagenes": "node scripts/imagenes.mjs",
     "validar": "node scripts/validar-cv.mjs",
     "enlaces": "node scripts/enlaces.mjs",

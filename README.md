@@ -10,6 +10,7 @@ Web en Angular 16 publicada en https://cv-lazarte-julio.web.app. El HTML se gene
 | `npm start` | Desarrollo en `http://localhost:4200` |
 | `npm run build` | Valida `cv.json` y compila en `dist/cv_json` |
 | `npm run imagenes` | Descarga y optimiza las imágenes nuevas de `cv.json` |
+| `npm run pdf` | Regenera los dos PDF del CV |
 | `npm run enlaces` | Lista los enlaces de `cv.json` que no responden |
 | `npm test` | 10 pruebas de datos corruptos y de contrato |
 | `npm run test:rotura` | 20 pruebas en navegador sobre lo compilado (necesita Chrome o Edge) |
@@ -42,9 +43,11 @@ El video de un caso es el campo `youtube` y su portada, `caso.poster` (archivo d
 
 Los demás campos no cambiaron. `/assets/cv.json` se sigue publicando.
 
-## Cargar un CV nuevo
+## Los PDF del CV
 
-Subir el PDF a Drive como público y pegar el vínculo en `url_cv_es` o `url_cv_en`, en `src/app/app.component.ts`.
+`npm run pdf` genera `src/assets/cv/CV_Julio_Lazarte_ES.pdf` y `_EN.pdf` desde `cv.json`; son los que abre la web.
+Los textos en inglés están en `scripts/cv.en.json`: al cambiar `cv.json`, actualizarlos también.
+El teléfono se lee de la variable `CV_TELEFONO` o de `../telefono.txt`, fuera del repo.
 
 ## Publicar
 
@@ -57,7 +60,7 @@ Compila antes de publicar (`predeploy` en `firebase.json`). El comando anterior,
 ## Migración desde la versión anterior
 
 - `/about` y `/carousel` siguen abriendo la web completa, sin el enrutador de Angular.
-- `url_cv_es` y `url_cv_en` pasaron de `about.component.ts` a `app.component.ts`.
+- `url_cv_es` y `url_cv_en` están en `app.component.ts` y apuntan a los PDF del sitio.
 - `DatajsonService.getData()` se reemplazó por `DatajsonService.cv`, con los datos ya validados.
 - Se quitó la presentación con voz sintética (botón, `alternarVoz()` y `presentacion.ts`). Se recupera desde el commit `a5a4c47`.
 - Se quitó la edad de la página y el campo `edad` de `cv.json` y `cv_reducido.json`.

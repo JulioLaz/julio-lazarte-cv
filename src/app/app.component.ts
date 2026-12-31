@@ -6,9 +6,9 @@ const SITIO = 'https://cv-lazarte-julio.web.app/';
 
 @Component({ selector: 'app-root', templateUrl: './app.component.html' })
 export class AppComponent implements AfterViewInit, OnDestroy {
-  // Para actualizar el CV: subir el PDF a Drive como público y pegar aquí el vínculo.
-  readonly url_cv_es = 'https://drive.google.com/file/d/1Frn7GwkGdFJ_ph-keNaqzzoyv1a_Oaec/view?usp=sharing';
-  readonly url_cv_en = 'https://drive.google.com/file/d/1iVRX_S08NqTAuqjFV8aljnttKvADRMWB/view?usp=sharing';
+  // Los PDF salen de cv.json: `npm run pdf` los regenera.
+  readonly url_cv_es = 'assets/cv/CV_Julio_Lazarte_ES.pdf';
+  readonly url_cv_en = 'assets/cv/CV_Julio_Lazarte_EN.pdf';
   readonly linkedin = 'https://www.linkedin.com/in/juliodatascientist';
   readonly github = 'https://github.com/JulioLaz';
 

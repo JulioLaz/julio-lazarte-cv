@@ -1,0 +1,94 @@
+{
+  "persona": {
+    "titular": "I turn retail data into purchasing, stock and margin decisions",
+    "about_me": "Data Scientist & BI Lead at a multi-branch supermarket chain. I own the data from the moment it leaves the database until a manager decides what to buy: pipelines on SQL Server and BigQuery, demand models, dashboards and agents that answer in natural language.\nI previously worked as a quality-control chemist in the sugar industry, and I also teach Philosophy. Those gave me two habits: never trusting a number until I can verify it, and explaining it so that the person deciding can understand it.",
+    "city": "Tucumán, Argentina"
+  },
+  "metricas": {
+    "1": { "valor": "97/100", "texto": "on a 100-question test: my agent that turns Spanish into SQL" },
+    "2": { "valor": "15+", "texto": "automated sales, margin, turnover and inventory KPIs" },
+    "3": { "valor": "Minutes", "texto": "instead of hours to extract data from every branch" },
+    "4": { "valor": "43", "texto": "features in the model that forecasts demand per product" }
+  },
+  "proyectos": {
+    "2001": {
+      "proyectos": "BI Cockpit + Agent",
+      "problema": "A supermarket owner needs to know what to buy today and where money is being lost.",
+      "hechos": [
+        "Three dashboards by concern: stock, profitability and real growth, net of inflation.",
+        "Natural-language agent with a fallback model; daily management report, Excel purchase lists and Telegram alerts."
+      ],
+      "prueba": "190 automated API tests · runs on free tiers"
+    },
+    "2003": {
+      "proyectos": "Supplier Analytics",
+      "problema": "With hundreds of suppliers, a drop in sales is noticed too late.",
+      "hechos": [
+        "Detects declining suppliers, product families and items; stock coverage, cash cycle and four month-end Excel reports.",
+        "SQL written by the model is treated as untrusted code and validated before it runs."
+      ],
+      "prueba": "132 automated tests · nothing is uploaded if a data check fails"
+    },
+    "2002": {
+      "proyectos": "Customer Analytics",
+      "problema": "Which customers are leaving, and who is worth sending an offer to?",
+      "hechos": [
+        "K-means basket segmentation, Pareto analysis and retention states, plus a natural-language query agent.",
+        "Campaigns measured against a control group, so each send shows what it actually sold."
+      ],
+      "prueba": "81 automated tests · 10% control group in every campaign"
+    },
+    "988": { "proyectos": "Movie recommender", "descripcion": "Collaborative (KNN) and content-based filtering with a Bayesian ranking." },
+    "996": { "proyectos": "Credit scoring", "descripcion": "Random Forest approval classifier with 85% accuracy, deployed as a web app." },
+    "994": { "proyectos": "Breast tumor diagnosis", "descripcion": "Logistic regression with 98.25% accuracy on the test set." },
+    "991": { "proyectos": "Financial fraud detection", "descripcion": "Models separating legitimate from fraudulent transactions." },
+    "992": { "proyectos": "E-commerce sales", "descripcion": "SQL and Python analysis of a Brazilian fashion store." },
+    "989": { "proyectos": "Online sales dashboard", "descripcion": "Interactive Streamlit and Plotly dashboard." }
+  },
+  "experiencia": {
+    "7": {
+      "cargoe": "Data Scientist & BI Lead",
+      "periodo": "Dec 2024 – present",
+      "citye": "Multi-branch retail · Remote",
+      "logros": [
+        "Executive dashboards in Looker Studio and Streamlit used by category and operations managers.",
+        "Demand and budget forecasting per product (LightGBM, Gradient Boosting) for purchasing and inventory.",
+        "Stock-out and overstock alerts built into weekly decision making.",
+        "Self-reconnecting ETL pipelines (ODBC and VPN) that cut extraction time from hours to minutes.",
+        "Competitor price tracking through web scraping and margin analysis by category and branch."
+      ],
+      "internos": [
+        { "titulo": "BI agent", "texto": "Managers query sales, stock and margins in plain Spanish, with no SQL. Scored 97/100 on 100 test questions." },
+        { "titulo": "Multi-branch sync", "texto": "Parquet, MotherDuck and BigQuery validated branch by branch, including new openings." },
+        { "titulo": "Stock availability", "texto": "Live dashboard with eight stock states per branch and category, replacing manual spreadsheet checks." },
+        { "titulo": "Assortment rationalization", "texto": "ABC classification showing which product absorbs the sales of a discontinued one." }
+      ]
+    },
+    "8": {
+      "cargoe": "Team coordinator and data science mentor",
+      "logros": [
+        "Mentored cohorts of 20+ students in Python, machine learning and agile practices.",
+        "Guided projects from idea to deployment, focused on business impact."
+      ]
+    },
+    "9": { "cargoe": "Data Science Bootcamp teaching assistant", "descripcione": "Technical support for students in the program." },
+    "10": { "cargoe": "Philosophy teacher", "nombree": "Ministry of Education (secondary school)", "citye": "Tucumán, Argentina", "descripcione": "I teach critical thinking and ethics, and build gamified web apps for my courses." },
+    "20": { "cargoe": "Administrator" },
+    "30": { "cargoe": "Administrative assistant", "nombree": "Family business" },
+    "40": { "cargoe": "Quality-control chemist (sugar industry)", "nombree": "Cía. Azucarera Los Balcanes" },
+    "60": { "cargoe": "Maintenance technician", "nombree": "Benedictine Monks Laboratory" }
+  },
+  "educacion": {
+    "1": { "titlee": "Advanced Data Science & ML Engineering" },
+    "20": { "titlee": "Data Science certification" },
+    "40": { "titlee": "Full Stack Development" },
+    "50": { "titlee": "Teaching degree in Philosophy" }
+  },
+  "stack": {
+    "1": { "titulo": "Data" },
+    "2": { "titulo": "Machine learning & AI", "items": ["scikit-learn", "LightGBM", "XGBoost", "Demand forecasting", "Clustering", "NL-to-SQL agents", "NVIDIA NIM", "Groq"] },
+    "3": { "titulo": "BI & visualization" },
+    "4": { "titulo": "Product & deployment" }
+  },
+  "idiomas": { "1": { "nombre": "Spanish (native)" }, "2": { "nombre": "English (A2)" } }
+}

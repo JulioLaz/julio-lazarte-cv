@@ -125,7 +125,7 @@ caso('29 móvil: proyectos, CV y contacto a un toque, y botones de al menos 44 p
     const chicos = [...document.querySelectorAll('button, .boton, .barra-movil a, .enlaces a, summary')].filter((e) => e.checkVisibility() && e.getBoundingClientRect().height < 43.5).map((e) => e.textContent.trim());
     return { href: barra.map((a) => a.href), fijo: barra.every((a) => { const b = a.getBoundingClientRect(); return b.top >= 0 && b.bottom <= innerHeight; }), chicos };
   });
-  assert.ok(r.fijo && r.href.some((h) => h.startsWith('mailto:')) && r.href.some((h) => h.includes('drive.google')) && r.href.some((h) => h.endsWith('#proyectos')));
+  assert.ok(r.fijo && r.href.some((h) => h.startsWith('mailto:')) && r.href.some((h) => h.endsWith('.pdf')) && r.href.some((h) => h.endsWith('#proyectos')));
   assert.deepEqual(r.chicos, []);
   await p.tap('.barra-movil a[href="#proyectos"]');
   await p.waitForFunction(() => { const t = document.getElementById('proyectos').getBoundingClientRect().top; return t > -80 && t < 150; }, { timeout: 5000 });
@@ -136,8 +136,12 @@ caso('30 contrato: siguen presentes todos los enlaces de proyectos y los PDF; ni
   const propio = (u) => u.replace('https://cv-lazarte-julio.web.app/', '');
   const esperados = cv.proyectos.flatMap((x) => [x.url_proyecto, x.url_presentacion, x.youtube, x.demo_caida ? '' : x.app]).filter(Boolean);
   assert.deepEqual(esperados.filter((h) => !hrefs.has(h) && !videos.has(propio(h))), []);
-  assert.equal([...hrefs].filter((h) => h?.includes('drive.google.com/file/d/1Frn7') || h?.includes('drive.google.com/file/d/1iVRX')).length, 2);
-  assert.ok([...hrefs].every((h) => /^(https?:|mailto:|#)/.test(h)));
+  const pdfs = ['assets/cv/CV_Julio_Lazarte_ES.pdf', 'assets/cv/CV_Julio_Lazarte_EN.pdf'];
+  for (const f of pdfs) {
+    assert.ok(hrefs.has(f), 'falta el enlace a ' + f);
+    assert.equal(fs.readFileSync('dist/cv_json/' + f).subarray(0, 5).toString(), '%PDF-', f);
+  }
+  assert.ok([...hrefs].every((h) => /^(https?:|mailto:|#)/.test(h) || pdfs.includes(h)));
 });
 
 async function correr({ nombre, fn, o }) {
